@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const savedScheme = localStorage.getItem('color-scheme');
+      if (savedScheme === 'light' || savedScheme === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = savedScheme;
+      }
+    } catch {
+      // Ignore storage access errors in restricted contexts
+    }
+  </script>
+  <title>Sudha V — Portfolio | 2nd PUC Science (PCMB) &amp; Aspiring Technologist</title>
+  <meta name="description" content="Portfolio of Sudha V, a motivated 2nd PUC Science (PCMB) scholarship student in Bengaluru passionate about Artificial Intelligence, Digital Technology, and Computer Skills.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-heading" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Sudha V — Home">
+        <span class="brand-mark" aria-hidden="true">SV</span>
+        <span class="brand-text">
+          <span class="brand-name">Sudha V</span>
+          <span class="brand-sub">Bengaluru</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary" class="primary-nav">
+        <ul class="nav-list">
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#skills" class="nav-link">Skills</a></li>
+          <li><a href="#strengths" class="nav-link">Strengths</a></li>
+          <li><a href="#hobbies-project" class="nav-link">Hobbies &amp; Game</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-secondary btn-sm" id="open-resume-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+          </svg>
+          <span>Resume</span>
+        </button>
+
+        <div class="appearance-wrap">
+          <button
+            type="button"
+            class="btn btn-icon"
+            popovertarget="appearance-popover"
+            aria-label="Display appearance settings"
+            id="appearance-trigger"
+          >
+            <svg class="icon-light-indicator" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2"/>
+              <path d="M12 20v2"/>
+              <path d="m4.93 4.93 1.41 1.41"/>
+              <path d="m17.66 17.66 1.41 1.41"/>
+              <path d="M2 12h2"/>
+              <path d="M20 12h2"/>
+              <path d="m6.34 17.66-1.41 1.41"/>
+              <path d="m19.07 4.93-1.41 1.41"/>
+            </svg>
+            <svg class="icon-dark-indicator" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+          </button>
+
+          <div id="appearance-popover" popover="auto" class="appearance-popover" role="region" aria-label="Theme preference">
+            <p class="popover-title">Appearance</p>
+            <div class="theme-options" role="radiogroup" aria-label="Color theme">
+              <button type="button" class="theme-option" data-theme-value="system" role="radio" aria-checked="true">
+                <span class="theme-option-label">System</span>
+                <span class="theme-option-note" id="system-theme-note">Auto</span>
+              </button>
+              <button type="button" class="theme-option" data-theme-value="light" role="radio" aria-checked="false">
+                <span class="theme-option-label">Light</span>
+              </button>
+              <button type="button" class="theme-option" data-theme-value="dark" role="radio" aria-checked="false">
+                <span class="theme-option-label">Dark</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          class="btn btn-icon mobile-menu-btn"
+          popovertarget="mobile-nav-popover"
+          aria-label="Open navigation menu"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobile-nav-popover" popover="auto" class="mobile-nav-popover">
+    <nav aria-label="Mobile">
+      <ul class="mobile-nav-list">
+        <li><a href="#about" class="mobile-nav-link">About &amp; Education</a></li>
+        <li><a href="#skills" class="mobile-nav-link">Skills Explorer</a></li>
+        <li><a href="#strengths" class="mobile-nav-link">Strengths &amp; Interests</a></li>
+        <li><a href="#hobbies-project" class="mobile-nav-link">Hobbies &amp; Live Game</a></li>
+        <li><a href="#contact" class="mobile-nav-link">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="hero-backdrop" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Open to Entry-Level Opportunities · Bengaluru</span>
+          </div>
+
+          <h1 id="main-heading" tabindex="-1" class="hero-title">
+            Hi, I'm <span class="text-gradient">Sudha V.</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            <strong>2nd PUC Science (PCMB)</strong> &amp; <strong>Scholarship Student</strong> — motivated, creative, and eager to apply AI tools, digital technology, and strong communication skills in a practical entry-level role.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#contact" class="btn btn-primary">
+              <span>Get in Touch</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"/>
+                <polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </a>
+            <button type="button" class="btn btn-secondary" id="hero-resume-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+              <span>View Full Resume</span>
+            </button>
+          </div>
+
+          <dl class="hero-metrics">
+            <div class="metric-item">
+              <dt>Stream</dt>
+              <dd>2nd PUC (PCMB)</dd>
+            </div>
+            <div class="metric-item">
+              <dt>Recognition</dt>
+              <dd>Scholarship Student</dd>
+            </div>
+            <div class="metric-item">
+              <dt>Core Focus</dt>
+              <dd>AI &amp; Digital Tech</dd>
+            </div>
+            <div class="metric-item">
+              <dt>Status</dt>
+              <dd>Fresher · Ready</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-visual">
+          <figure class="portrait-frame">
+            <img
+              src="assets/sudha-portrait.jpg"
+              alt="Portrait of Sudha V seated at a modern desk with her laptop, smiling beside a plant reading Dream Code Achieve and wall lettering reading Build Something Great"
+              width="1024"
+              height="819"
+              fetchpriority="high"
+              class="portrait-img"
+            >
+            <figcaption class="portrait-badge">
+              <span class="badge-script">Build Something Great</span>
+              <span class="badge-caption">Dream · Code · Achieve</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- About, Career Objective & Education -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-eyebrow">Profile &amp; Background</p>
+          <h2 class="section-title">Grounded in science, driven by curiosity</h2>
+        </div>
+
+        <div class="about-grid">
+          <article class="card card-elevated reveal">
+            <div class="card-icon-wrap icon-navy" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <circle cx="12" cy="12" r="6"/>
+                <circle cx="12" cy="12" r="2"/>
+              </svg>
+            </div>
+            <h3 class="card-title">Career Objective</h3>
+            <blockquote class="objective-quote">
+              <p>
+                &ldquo;Motivated and hardworking student seeking an entry-level job opportunity. Eager to learn new technologies, improve my skills, and gain practical work experience.&rdquo;
+              </p>
+            </blockquote>
+            <div class="experience-pill-row">
+              <span class="tag tag-emerald">Fresher</span>
+              <span class="tag">Available for Entry-Level Roles</span>
+              <span class="tag">Bengaluru</span>
+            </div>
+          </article>
+
+          <article class="card card-elevated reveal">
+            <div class="card-icon-wrap icon-emerald" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+              </svg>
+            </div>
+            <h3 class="card-title">Education &amp; Academic Merit</h3>
+            <ul class="education-list">
+              <li class="education-item">
+                <div class="edu-header">
+                  <strong>2nd PUC Science (PCMB)</strong>
+                  <span class="edu-status">Currently Pursuing</span>
+                </div>
+                <p class="edu-desc">
+                  Physics, Chemistry, Mathematics &amp; Biology — building analytical discipline, quantitative reasoning, and structured problem-solving habits.
+                </p>
+              </li>
+              <li class="education-item">
+                <div class="edu-header">
+                  <strong>Scholarship Student</strong>
+                  <span class="edu-status edu-status-merit">Merit Recognition</span>
+                </div>
+                <p class="edu-desc">
+                  Awarded scholarship support in recognition of consistent academic commitment, responsibility, and dedication to learning.
+                </p>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Skills & Role-Fit Explorer -->
+    <section id="skills" class="section section-tinted">
+      <div class="container">
+        <div class="section-header-row reveal">
+          <div>
+            <p class="section-eyebrow">Capabilities</p>
+            <h2 class="section-title">Skills &amp; Role Readiness</h2>
+            <p class="section-lead">
+              Explore all 10 core skills from my resume, filter by category, or preview how they align with entry-level roles.
+            </p>
+          </div>
+        </div>
+
+        <div class="skills-toolbar reveal">
+          <div class="filter-group" role="group" aria-label="Filter skills by category">
+            <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All Skills (10)</button>
+            <button type="button" class="filter-btn" data-filter="tech" aria-pressed="false">AI &amp; Digital Tech</button>
+            <button type="button" class="filter-btn" data-filter="communication" aria-pressed="false">Communication &amp; Creative</button>
+            <button type="button" class="filter-btn" data-filter="execution" aria-pressed="false">Problem Solving &amp; Work Ethic</button>
+          </div>
+
+          <div class="role-fit-control">
+            <label for="role-fit-select" class="role-fit-label">Highlight fit for:</label>
+            <select id="role-fit-select" class="role-fit-select">
+              <option value="none">General Overview</option>
+              <option value="ai-ops">AI Tools &amp; Digital Support</option>
+              <option value="content">Social Media &amp; Content Assistant</option>
+              <option value="office">Computer &amp; Office Operations</option>
+            </select>
+          </div>
+        </div>
+
+        <p id="role-fit-summary" class="role-fit-summary" aria-live="polite" hidden></p>
+
+        <ul class="skills-grid" id="skills-grid">
+          <li class="skill-card reveal" data-category="tech" data-roles="ai-ops content office">
+            <div class="skill-top">
+              <span class="skill-badge">AI &amp; Tech</span>
+              <span class="skill-fit-tag" hidden>Top Match</span>
+            </div>
+            <h3 class="skill-name">AI Technology &amp; AI Tools</h3>
+            <p class="skill-note">Exploring modern AI assistants and productivity tools to research faster, draft clearly, and solve everyday tasks.</p>
+          </li>
+
+          <li class="skill-card reveal" data-category="tech" data-roles="ai-ops office">
+            <div class="skill-top">
+              <span class="skill-badge">Tech</span>
+              <span class="skill-fit-tag" hidden>Top Match</span>
+            </div>
+            <h3 class="skill-name">Basic Computer Skills</h3>
+            <p class="skill-note">Confident handling daily computer workflows, documents, spreadsheets, digital files, and online tools.</p>
+          </li>
+
+          <li class="skill-card reveal" data-category="tech" data-roles="content ai-ops">
+            <div class="skill-top">
+              <span class="skill-badge">Digital</span>
+              <span class="skill-fit-tag" hidden>Top Match</span>
+            </div>
+            <h3 class="skill-name">Social Media &amp; Digital Content Skills</h3>
+            <p class="skill-note">Creating engaging posts, organizing visual ideas, and understanding digital communication channels.</p>
+          </li>
+
+          <li class="skill-card reveal" data-category="communication" data-roles="content office ai-ops">
+            <div class="skill-top">
+              <span class="skill-badge">Communication</span>
+              <span class="skill-fit-tag" hidden>Top Match</span>
+            </div>
+            <h3 class="skill-name">Communication Skills</h3>
+            <p class="skill-note">Clear, respectful, and attentive verbal and written communication across peers, mentors, and teams.</p>
+          </li>
+
+          <li class="skill-card reveal" data-category="communication" data-roles="content">
+            <div class="skill-top">
+              <span class="skill-badge">Communication</span>
+              <span class="skill-fit-tag" hidden>Top Match</span>
+            </div>
+            <h3 class="skill-name">Presentation Skills</h3>
+            <p class="skill-note">Structuring ideas neatly and presenting information clearly with confidence.</p>
+          </li>
+
+          <li class="skill-card reveal" data-category="communication" data-roles="content ai-ops">
+            <div class="skill-top">
+              <span class="skill-badge">Creative</span>
+              <span class="skill-fit-tag" hidden>Top Match</span>
+            </div>
+            <h3 class="skill-name">Creativity</h3>
+            <p class="skill-note">Bringing fresh perspectives to digital content, visual layouts, and everyday problem solving.</p>
+          </li>
+
+          <li class="skill-card reveal" data-category="execution" data-roles="office content">
+            <div class="skill-top">
+              <span class="skill-badge">Collaboration</span>
+              <span class="skill-fit-tag" hidden>Top Match</span>
+            </div>
+            <h3 class="skill-name">Teamwork</h3>
+            <p class="skill-note">Reliable team contributor who listens actively, supports shared goals, and collaborates smoothly.</p>
+          </li>
+
+          <li class="skill-card reveal" data-category="execution" data-roles="office">
+            <div class="skill-top">
+              <span class="skill-badge">Execution</span>
+              <span class="skill-fit-tag" hidden>Top Match</span>
+            </div>
+            <h3 class="skill-name">Time Management</h3>
+            <p class="skill-note">Balancing demanding 2nd PUC Science (PCMB) studies with personal technology learning on schedule.</p>
+          </li>
+
+          <li class="skill-card reveal" data-category="execution" data-roles="ai-ops office">
+            <div class="skill-top">
+              <span class="skill-badge">Analytical</span>
+              <span class="skill-fit-tag" hidden>Top Match</span>
+            </div>
+            <h3 class="skill-name">Problem Solving</h3>
+            <p class="skill-note">Approaching unfamiliar challenges calmly, breaking them down step by step, and finding practical fixes.</p>
+          </li>
+
+          <li class="skill-card reveal" data-category="execution" data-roles="ai-ops content office">
+            <div class="skill-top">
+              <span class="skill-badge">Growth</span>
+              <span class="skill-fit-tag" hidden>Top Match</span>
+            </div>
+            <h3 class="skill-name">Quick Learning</h3>
+            <p class="skill-note">Picking up new software, workflows, and concepts rapidly with minimal friction.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Strengths & Areas of Interest -->
+    <section id="strengths" class="section">
+      <div class="container bento-split">
+        <div class="bento-col reveal">
+          <p class="section-eyebrow">Personal Ethos</p>
+          <h2 class="section-title">Core Strengths</h2>
+          <p class="section-lead">
+            The work habits and attitude I bring to every team from day one.
+          </p>
+
+          <ul class="strengths-list">
+            <li class="strength-item">
+              <span class="strength-num" aria-hidden="true">01</span>
+              <div>
+                <h3>Quick learner</h3>
+                <p>Adapts rapidly to new tools, instructions, and unfamiliar responsibilities.</p>
+              </div>
+            </li>
+            <li class="strength-item">
+              <span class="strength-num" aria-hidden="true">02</span>
+              <div>
+                <h3>Responsible and hardworking</h3>
+                <p>Takes ownership of assigned work and sees tasks through reliably.</p>
+              </div>
+            </li>
+            <li class="strength-item">
+              <span class="strength-num" aria-hidden="true">03</span>
+              <div>
+                <h3>Interested in learning new technologies</h3>
+                <p>Genuinely curious about how modern software and AI tools work in practice.</p>
+              </div>
+            </li>
+            <li class="strength-item">
+              <span class="strength-num" aria-hidden="true">04</span>
+              <div>
+                <h3>Positive attitude</h3>
+                <p>Brings optimism, patience, and constructive energy to collaborative environments.</p>
+              </div>
+            </li>
+            <li class="strength-item">
+              <span class="strength-num" aria-hidden="true">05</span>
+              <div>
+                <h3>Willing to learn and improve</h3>
+                <p>Welcomes feedback eagerly as a pathway to stronger professional craft.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div id="interests" class="bento-col reveal">
+          <p class="section-eyebrow">Where I'm Growing</p>
+          <h2 class="section-title">Areas of Interest</h2>
+          <p class="section-lead">
+            Domains where I actively invest my curiosity and seek hands-on experience.
+          </p>
+
+          <div class="interests-grid">
+            <article class="interest-card">
+              <div class="interest-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2a4 4 0 0 1 4 4v2a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4Z"/>
+                  <path d="M16 14a4 4 0 0 1 4 4v2H4v-2a4 4 0 0 1 4-4"/>
+                  <path d="M12 10v4"/>
+                </svg>
+              </div>
+              <h3>Artificial Intelligence</h3>
+              <p>Understanding practical AI workflows, prompt craft, and intelligent tools that amplify everyday productivity.</p>
+            </article>
+
+            <article class="interest-card">
+              <div class="interest-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="3" width="20" height="14" rx="2"/>
+                  <line x1="8" y1="21" x2="16" y2="21"/>
+                  <line x1="12" y1="17" x2="12" y2="21"/>
+                </svg>
+              </div>
+              <h3>Digital Technology</h3>
+              <p>Exploring web platforms, digital content ecosystems, and modern cloud collaboration tools.</p>
+            </article>
+
+            <article class="interest-card">
+              <div class="interest-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"/>
+                  <polyline points="8 6 2 12 8 18"/>
+                </svg>
+              </div>
+              <h3>Computer Skills</h3>
+              <p>Strengthening foundational computing, keyboard fluency, documentation, and digital organization.</p>
+            </article>
+
+            <article class="interest-card">
+              <div class="interest-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2v4"/>
+                  <path d="m16.2 7.8 2.9-2.9"/>
+                  <path d="M18 12h4"/>
+                  <path d="m16.2 16.2 2.9 2.9"/>
+                  <path d="M12 18v4"/>
+                  <path d="m4.9 19.1 2.9-2.9"/>
+                  <path d="M2 12h4"/>
+                  <path d="m4.9 4.9 2.9 2.9"/>
+                </svg>
+              </div>
+              <h3>Learning New Technologies</h3>
+              <p>Continuously picking up emerging software, workflows, and digital skills to grow as a versatile fresher.</p>
+            </article>
+          </div>
+
+          <aside class="motto-banner" aria-label="Personal motto">
+            <span class="motto-quote-mark" aria-hidden="true">&ldquo;</span>
+            <p class="motto-text">Build Something Great — Dream, Code, Achieve.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hobbies & Featured Interactive Game -->
+    <section id="hobbies-project" class="section section-tinted">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-eyebrow">Creative Life &amp; Featured Interactive Project</p>
+          <h2 class="section-title">Hobbies &amp; Quantum Orbit</h2>
+          <p class="section-lead">
+            Outside academics, singing and dancing keep my energy and creativity high — and inspired me to feature an original, full-featured browser game blending physics, reflexes, and pattern focus.
+          </p>
+        </div>
+
+        <div class="hobbies-row reveal">
+          <article class="card card-elevated hobby-card">
+            <div class="hobby-head">
+              <div class="card-icon-wrap icon-navy" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 18V5l12-2v13"/>
+                  <circle cx="6" cy="18" r="3"/>
+                  <circle cx="18" cy="16" r="3"/>
+                </svg>
+              </div>
+              <div>
+                <span class="hobby-kicker">Hobby 01</span>
+                <h3 class="hobby-title">Singing</h3>
+              </div>
+            </div>
+            <p class="hobby-desc">
+              Exploring melodies, vocal expression, and musical rhythm — building stage confidence, breath control, and attentive listening.
+            </p>
+          </article>
+
+          <article class="card card-elevated hobby-card">
+            <div class="hobby-head">
+              <div class="card-icon-wrap icon-emerald" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="4" r="2"/>
+                  <path d="m10 9-4 3 1.5 2L11 11l1 5-3 5h2.2l2-3.5L15 21h2l-2.5-6 1-4 2.5 2 1.5-1.5L15 8h-3z"/>
+                </svg>
+              </div>
+              <div>
+                <span class="hobby-kicker">Hobby 02</span>
+                <h3 class="hobby-title">Dancing</h3>
+              </div>
+            </div>
+            <p class="hobby-desc">
+              Practicing choreography, timing, and expressive movement — sharpening coordination, focus, and energetic teamwork.
+            </p>
+          </article>
+        </div>
+
+        <article class="card card-elevated orbit-showcase reveal" aria-labelledby="orbit-title">
+          <div class="orbit-header">
+            <div>
+              <span class="tag tag-emerald">Original Interactive Game · HTML5 Canvas</span>
+              <h3 id="orbit-title" class="orbit-title">Quantum Orbit: Polarity Reactor</h3>
+              <p class="orbit-subtitle">
+                Rotate your 360° orbital shield around the nucleus and flip polarity between <strong>Catch</strong> and <strong>Deflect</strong> as spiraling particles close in.
+              </p>
+            </div>
+            <div class="orbit-top-actions">
+              <button type="button" class="btn btn-primary" id="orbit-start-btn">Start Mission</button>
+              <button type="button" class="btn btn-secondary" id="orbit-pause-btn" disabled>Pause</button>
+            </div>
+          </div>
+
+          <div class="orbit-hud">
+            <div class="hud-stat">
+              <span class="hud-label">Score</span>
+              <strong class="hud-val" id="orbit-score">0</strong>
+            </div>
+            <div class="hud-stat">
+              <span class="hud-label">Best</span>
+              <strong class="hud-val" id="orbit-best">0</strong>
+            </div>
+            <div class="hud-stat">
+              <span class="hud-label">Wave</span>
+              <strong class="hud-val" id="orbit-wave">1</strong>
+            </div>
+            <div class="hud-stat">
+              <span class="hud-label">Combo</span>
+              <strong class="hud-val" id="orbit-combo">×1</strong>
+            </div>
+            <div class="hud-stat">
+              <span class="hud-label">Core Integrity</span>
+              <strong class="hud-val" id="orbit-lives">3 / 3</strong>
+            </div>
+            <div class="hud-fusion">
+              <div class="hud-fusion-head">
+                <span class="hud-label">Fusion Overdrive</span>
+                <span class="hud-fusion-pct" id="orbit-fusion-label">0%</span>
+              </div>
+              <progress id="orbit-fusion-bar" class="fusion-bar" value="0" max="100"></progress>
+            </div>
+          </div>
+
+          <div class="orbit-layout">
+            <div class="orbit-stage-col">
+              <div class="orbit-canvas-frame">
+                <canvas
+                  id="orbit-canvas"
+                  width="440"
+                  height="440"
+                  role="img"
+                  aria-label="Quantum Orbit game arena showing the central core, rotating polarity shield, and incoming particles"
+                ></canvas>
+              </div>
+
+              <div class="orbit-touch-bar" role="group" aria-label="Orbital shield controls">
+                <button type="button" class="btn btn-secondary btn-sm" id="orbit-left-btn" aria-label="Rotate shield counter-clockwise">
+                  ↺ Rotate Left
+                </button>
+                <button type="button" class="btn btn-polarity is-catch" id="orbit-flip-btn" aria-pressed="false">
+                  Mode: CATCH
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm" id="orbit-right-btn" aria-label="Rotate shield clockwise">
+                  Rotate Right ↻
+                </button>
+              </div>
+            </div>
+
+            <aside class="orbit-briefing" aria-label="How to play Quantum Orbit">
+              <div class="orbit-status-box" id="orbit-status" role="status" aria-live="polite">
+                Move your mouse/finger around the ring (or use <kbd>←</kbd>/<kbd>→</kbd>) to steer, and press <kbd>Space</kbd> or click the arena to flip polarity.
+              </div>
+
+              <ul class="orbit-legend">
+                <li class="legend-item legend-catch">
+                  <span class="legend-glyph" aria-hidden="true">●</span>
+                  <div>
+                    <strong>Energy Orbs (Circles)</strong>
+                    <p>Intercept in <strong>CATCH</strong> mode to score points, build combos, and charge Fusion.</p>
+                  </div>
+                </li>
+                <li class="legend-item legend-deflect">
+                  <span class="legend-glyph" aria-hidden="true">◆</span>
+                  <div>
+                    <strong>Glitch Spikes (Diamonds)</strong>
+                    <p>Flip to <strong>DEFLECT</strong> mode to bounce them away before they breach the core.</p>
+                  </div>
+                </li>
+                <li class="legend-item legend-overdrive">
+                  <span class="legend-glyph" aria-hidden="true">✦</span>
+                  <div>
+                    <strong>100% Fusion Overdrive</strong>
+                    <p>Unleashes a 6-second full-360° golden barrier that converts all particles into bonus energy.</p>
+                  </div>
+                </li>
+              </ul>
+
+              <p class="orbit-controls-note">
+                <strong>Controls:</strong> Pointer / Touch aim · <kbd>←</kbd> <kbd>→</kbd> or <kbd>A</kbd> <kbd>D</kbd> rotate · <kbd>Space</kbd> or click flips polarity · <kbd>P</kbd> pauses
+              </p>
+            </aside>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-eyebrow">Connect</p>
+          <h2 class="section-title">Let's start a conversation</h2>
+          <p class="section-lead">
+            Looking for a dedicated, fast-learning fresher in Bengaluru? Reach out directly by email, phone, or send a quick message below.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-cards reveal">
+            <div class="contact-card">
+              <div class="contact-card-head">
+                <span class="contact-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="4" width="20" height="16" rx="2"/>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                  </svg>
+                </span>
+                <div>
+                  <h3 class="contact-label">Email</h3>
+                  <a href="mailto:s34272461@gmail.com" class="contact-value">s34272461@gmail.com</a>
+                </div>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm copy-btn" data-copy="s34272461@gmail.com" aria-label="Copy email address s34272461@gmail.com">
+                Copy
+              </button>
+            </div>
+
+            <div class="contact-card">
+              <div class="contact-card-head">
+                <span class="contact-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                  </svg>
+                </span>
+                <div>
+                  <h3 class="contact-label">Phone</h3>
+                  <a href="tel:+918431879776" class="contact-value">+91 84318 79776</a>
+                </div>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm copy-btn" data-copy="8431879776" aria-label="Copy phone number 8431879776">
+                Copy
+              </button>
+            </div>
+
+            <div class="contact-card">
+              <div class="contact-card-head">
+                <span class="contact-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                    <circle cx="12" cy="10" r="3"/>
+                  </svg>
+                </span>
+                <div>
+                  <h3 class="contact-label">Location</h3>
+                  <p class="contact-value">Bengaluru, Karnataka</p>
+                </div>
+              </div>
+              <span class="tag tag-emerald">Available</span>
+            </div>
+
+            <div id="copy-status" class="copy-status" role="status" aria-live="polite"></div>
+          </div>
+
+          <form id="contact-form" class="card card-elevated contact-form reveal" novalidate>
+            <h3 class="form-title">Send a Quick Message</h3>
+            <p class="form-intro">Draft an inquiry below — it opens ready-to-send in your email app.</p>
+
+            <div class="form-field">
+              <label for="sender-name">Your Name</label>
+              <input
+                type="text"
+                id="sender-name"
+                name="name"
+                autocomplete="name"
+                required
+                placeholder="e.g., Ananya Sharma"
+              >
+            </div>
+
+            <div class="form-field">
+              <label for="sender-email">Your Email</label>
+              <input
+                type="email"
+                id="sender-email"
+                name="email"
+                inputmode="email"
+                autocomplete="email"
+                required
+                placeholder="e.g., recruiter@company.com"
+              >
+            </div>
+
+            <div class="form-field">
+              <label for="sender-message">Message or Opportunity Details</label>
+              <textarea
+                id="sender-message"
+                name="message"
+                rows="4"
+                required
+                placeholder="Share details about the entry-level role, internship, or project..."
+              ></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">
+                <span>Open in Email App</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="22" y1="2" x2="11" y2="13"/>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                </svg>
+              </button>
+              <p id="form-feedback" class="form-feedback" role="status" aria-live="polite"></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>Sudha V</strong>
+        <span>Fresher · 2nd PUC Science (PCMB) · Bengaluru</span>
+      </div>
+      <div class="footer-links">
+        <a href="#top">Back to top</a>
+        <button type="button" class="footer-link-btn" id="footer-resume-btn">Printable Resume</button>
+        <a href="mailto:s34272461@gmail.com">s34272461@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Printable Resume Modal Dialog -->
+  <dialog id="resume-dialog" class="resume-dialog" closedby="any" aria-labelledby="resume-dialog-title">
+    <div class="dialog-toolbar">
+      <h2 id="resume-dialog-title" class="dialog-heading">Resume — Sudha V</h2>
+      <div class="dialog-toolbar-actions">
+        <button type="button" class="btn btn-primary btn-sm" id="print-resume-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 6 2 18 2 18 9"/>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+            <rect x="6" y="14" width="12" height="8"/>
+          </svg>
+          <span>Print / Save PDF</span>
+        </button>
+        <form method="dialog">
+          <button type="submit" class="btn btn-secondary btn-sm" value="close">Close</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="resume-sheet" id="printable-resume">
+      <div class="resume-banner">
+        <div>
+          <p class="resume-name">SUDHA V</p>
+          <p class="resume-role">Fresher | 2nd PUC Science (PCMB)</p>
+        </div>
+        <div class="resume-contact-meta">
+          <p>Phone: 8431879776</p>
+          <p>Email: s34272461@gmail.com</p>
+          <p>Bengaluru</p>
+        </div>
+      </div>
+
+      <div class="resume-body">
+        <section class="resume-block">
+          <h3>CAREER OBJECTIVE</h3>
+          <p>Motivated and hardworking student seeking an entry-level job opportunity. Eager to learn new technologies, improve my skills, and gain practical work experience.</p>
+        </section>
+
+        <section class="resume-block">
+          <h3>EDUCATION</h3>
+          <ul>
+            <li>Currently pursuing <strong>2nd PUC Science (PCMB)</strong></li>
+            <li>Scholarship Student</li>
+          </ul>
+        </section>
+
+        <section class="resume-block">
+          <h3>SKILLS</h3>
+          <ul class="resume-two-col">
+            <li>Communication Skills</li>
+            <li>Basic Computer Skills</li>
+            <li>AI Technology &amp; AI Tools</li>
+            <li>Presentation Skills</li>
+            <li>Teamwork</li>
+            <li>Time Management</li>
+            <li>Problem Solving</li>
+            <li>Quick Learning</li>
+            <li>Creativity</li>
+            <li>Social Media &amp; Digital Content Skills</li>
+          </ul>
+        </section>
+
+        <section class="resume-block">
+          <h3>STRENGTHS</h3>
+          <ul>
+            <li>Quick learner</li>
+            <li>Responsible and hardworking</li>
+            <li>Interested in learning new technologies</li>
+            <li>Positive attitude</li>
+            <li>Willing to learn and improve</li>
+          </ul>
+        </section>
+
+        <section class="resume-block">
+          <h3>WORK EXPERIENCE</h3>
+          <p><strong>Fresher</strong> &mdash; Looking for an opportunity to gain practical experience and develop professional skills.</p>
+        </section>
+
+        <section class="resume-block">
+          <h3>AREAS OF INTEREST</h3>
+          <ul class="resume-two-col">
+            <li>Artificial Intelligence</li>
+            <li>Digital Technology</li>
+            <li>Computer Skills</li>
+            <li>Learning New Technologies</li>
+          </ul>
+        </section>
+
+        <section class="resume-block">
+          <h3>HOBBIES</h3>
+          <ul class="resume-two-col">
+            <li>Singing</li>
+            <li>Dancing</li>
+          </ul>
+        </section>
+
+        <section class="resume-block">
+          <h3>DECLARATION</h3>
+          <p>I hereby declare that the information provided above is true to the best of my knowledge.</p>
+          <div class="resume-signoff">
+            <span><strong>Place:</strong> Bengaluru</span>
+            <span><strong>Name:</strong> Sudha V</span>
+          </div>
+        </section>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
